@@ -13,7 +13,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: ${DDL_AUTO:update}
     show-sql: false
     properties:
       hibernate:
@@ -37,3 +37,12 @@ emergency:
     on-scene-timeout-seconds: 600   # 10 minutes to arrive on scene
   watchdog:
     check-interval-ms: 30000        # Run SLA checker every 30 seconds
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
