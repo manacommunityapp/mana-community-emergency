@@ -11,20 +11,39 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Service
+        uses: actions/checkout@v4
+        with:
+          path: service
+
+      - name: Checkout Shared Common Library
+        uses: actions/checkout@v4
+        with:
+          repository: manacommunityapp/mana-community-common
+          ref: develop
+          token: ${{ secrets.ORG_READ_TOKEN || github.token }}
+          path: mana-community-common
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
           cache: maven
+
+      - name: Install Shared Common Library
+        working-directory: mana-community-common
+        run: sh ./mvnw install -DskipTests -B
+
       - name: Run Tests
+        working-directory: service
         run: sh ./mvnw test -B
+
       - name: Upload Test Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: target/surefire-reports/
+          path: service/target/surefire-reports/
 
       - name: Upload JaCoCo Coverage Report
         if: always()
@@ -33,7 +52,7 @@ jobs:
           name: jacoco-coverage-report
           if-no-files-found: ignore
           retention-days: 14
-          path: target/site/jacoco/
+          path: service/target/site/jacoco/
 
   security-scan:
     name: Security Scan (Trivy Filesystem)
