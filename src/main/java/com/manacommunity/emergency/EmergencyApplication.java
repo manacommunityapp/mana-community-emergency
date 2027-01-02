@@ -17,11 +17,13 @@ import com.manacommunity.common.util.SecurityErrorWriter;
 })
 @EntityScan(basePackages = {
     "com.manacommunity.emergency.model",
+    "com.manacommunity.emergency.legacy.entity",
     "com.manacommunity.common.model",
     "com.manacommunity.common.user.model"
 })
 @EnableJpaRepositories(basePackages = {
     "com.manacommunity.emergency.repository",
+    "com.manacommunity.emergency.legacy.repository",
     "com.manacommunity.common.repository",
     "com.manacommunity.common.user.repository"
 })
